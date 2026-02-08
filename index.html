@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi ki Doğdun Sevgilim</title>
+    <style>
+        :root {
+            --primary: #6d5dfc;
+            --secondary: #e4d1ff;
+            --text: #ffffff;
+            --accent: #ffd700;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0c29;
+            background: linear-gradient(to bottom, #24243e, #302b63, #0f0c29);
+            color: var(--text);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            height: 80vh;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(20px) rotateY(10deg);
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0) rotateY(0);
+            pointer-events: auto;
+        }
+
+        h1 { font-size: 2rem; margin-bottom: 10px; color: var(--accent); }
+        p { font-size: 1.1rem; line-height: 1.6; }
+
+        .btn {
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: var(--primary);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(109, 93, 252, 0.4);
+        }
+
+        /* Slide Specific Styles */
+        .brave-icon { font-size: 50px; margin-bottom: 20px; }
+        .stars { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+        .cat-emoji { font-size: 80px; animation: bounce 2s infinite; }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .turkish-text {
+            font-style: italic;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="slide active" id="slide1">
+            <div class="brave-icon">🦁</div>
+            <h1>The Bravest Soul</h1>
+            <p>At 21, you carry a strength that leaves me in awe. You are resilient, bold, and more powerful than you realize.</p>
+            <p class="turkish-text">Sen benim kahramanımsın.</p>
+            <button class="btn" onclick="nextSlide(2)">Tap to see more →</button>
+        </div>
+
+        <div class="slide" id="slide2">
+            <h1>Beyond the Stars</h1>
+            <p>People look at the moon and the stars to find beauty. I just look at you. You shine brighter than any galaxy.</p>
+            <div style="font-size: 40px;">🌙 ✨ 🌟</div>
+            <p class="turkish-text">Ay ve yıldızlardan daha güzelsin.</p>
+            <button class="btn" onclick="nextSlide(3)">Keep going →</button>
+        </div>
+
+        <div class="slide" id="slide3">
+            <div class="cat-emoji">🐱🎂</div>
+            <h1>İyi ki Doğdun!</h1>
+            <p>Happy 21st Birthday to my favorite human! May your year be filled with treats, naps, and as much love as a kitty gets.</p>
+            <p class="turkish-text">Seni çok seviyorum minnoşum!</p>
+            <button class="btn" onclick="nextSlide(4)">One last thing →</button>
+        </div>
+
+        <div class="slide" id="slide4">
+            <div style="font-size: 50px;">❤️</div>
+            <h1>Forever & Always</h1>
+            <p>You aren't just my girlfriend; you are my world. Happy Birthday, my love. Here is to us.</p>
+            <p style="font-weight: bold; font-size: 1.5rem;">I Love You!</p>
+            <button class="btn" onclick="nextSlide(1)">Start Over ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        function nextSlide(slideNumber) {
+            // Remove active class from all slides
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => slide.classList.remove('active'));
+
+            // Add active class to the target slide
+            const next = document.getElementById('slide' + slideNumber);
+            next.classList.add('active');
+        }
+
+        // Add some "floating stars" background effect via JS
+        function createStars() {
+            const body = document.querySelector('body');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.style.position = 'absolute';
+                star.style.width = '2px';
+                star.style.height = '2px';
+                star.style.background = 'white';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.borderRadius = '50%';
+                star.style.opacity = Math.random();
+                body.appendChild(star);
+            }
+        }
+        createStars();
+    </script>
+</body>
+</html>
